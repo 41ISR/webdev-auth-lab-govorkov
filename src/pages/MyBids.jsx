@@ -1,3 +1,6 @@
+import { useState } from "react"
+
+
 
 const MyBids = () => {
     return (
@@ -25,7 +28,7 @@ const MyBids = () => {
 
             <div className="bids-list">
                 <div className="bid-item winning">
-                    <img src="https://via.placeholder.com/80x80/3498db/ffffff?text=Laptop" alt="Ноутбук" className="bid-item-image"/>
+                    <img src="https://via.placeholder.com/80x80/3498db/ffffff?text=Laptop" alt="Ноутбук" className="bid-item-image" />
                     <div className="bid-item-content">
                         <div className="bid-item-header">
                             <a href="/items/1" className="bid-item-title">Ноутбук Dell XPS 15</a>
@@ -43,7 +46,7 @@ const MyBids = () => {
                 </div>
 
                 <div className="bid-item">
-                    <img src="https://via.placeholder.com/80x80/e74c3c/ffffff?text=iPhone" alt="iPhone" className="bid-item-image"/>
+                    <img src="https://via.placeholder.com/80x80/e74c3c/ffffff?text=iPhone" alt="iPhone" className="bid-item-image" />
                     <div className="bid-item-content">
                         <div className="bid-item-header">
                             <a href="/items/2" className="bid-item-title">iPhone 14 Pro 256GB</a>
@@ -62,7 +65,7 @@ const MyBids = () => {
                 </div>
 
                 <div className="bid-item winning">
-                    <img src="https://via.placeholder.com/80x80/f39c12/ffffff?text=Watch" alt="Apple Watch" className="bid-item-image"/>
+                    <img src="https://via.placeholder.com/80x80/f39c12/ffffff?text=Watch" alt="Apple Watch" className="bid-item-image" />
                     <div className="bid-item-content">
                         <div className="bid-item-header">
                             <a href="/items/5" className="bid-item-title">Apple Watch Series 8</a>
@@ -80,7 +83,7 @@ const MyBids = () => {
                 </div>
 
                 <div className="bid-item winning">
-                    <img src="https://via.placeholder.com/80x80/1abc9c/ffffff?text=Camera" alt="Камера" className="bid-item-image"/>
+                    <img src="https://via.placeholder.com/80x80/1abc9c/ffffff?text=Camera" alt="Камера" className="bid-item-image" />
                     <div className="bid-item-content">
                         <div className="bid-item-header">
                             <a href="/items/6" className="bid-item-title">Canon EOS R6</a>
@@ -98,7 +101,7 @@ const MyBids = () => {
                 </div>
 
                 <div className="bid-item">
-                    <img src="https://via.placeholder.com/80x80/9b59b6/ffffff?text=Headphones" alt="Наушники" className="bid-item-image"/>
+                    <img src="https://via.placeholder.com/80x80/9b59b6/ffffff?text=Headphones" alt="Наушники" className="bid-item-image" />
                     <div className="bid-item-content">
                         <div className="bid-item-header">
                             <a href="/items/4" className="bid-item-title">Sony WH-1000XM5</a>

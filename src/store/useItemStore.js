@@ -11,4 +11,6 @@ export const useItemStore = create((set) => ({
             console.error(err)
         }
     },
+    stats: null,
+    setStats: (data) => set({ stats: data }),
 }))

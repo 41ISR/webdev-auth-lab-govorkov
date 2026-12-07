@@ -1,15 +1,55 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import Input from './Input'
+import { useItemStore } from '../store/useItemStore'
+
+import { getErrorMessage } from '../utils/getErrorMessage'
+import { api } from '../api/api'
 
 const CreateItem = () => {
+    const [error, setError] = useState(null)
+    const navigate = useNavigate()
+    const getItems = useItemStore(state => state.getItems)
+
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        setError(null)
+
+        const form = e.target
+
+        const item = {
+            title: form.title.value,
+            description: form.description.value,
+            price: Number(form.price.value),
+        }
+
+        const imageUrl = form.imageUrl.value.trim()
+        if (imageUrl) {
+            item.imageUrl = imageUrl
+        }
+
+        try {
+            await api.sendItems(item)
+            await getItems()
+            navigate('/')
+        } catch (err) {
+            console.error(err)
+            setError(getErrorMessage(err))
+        }
+    }
+
     return (
         <div className="container">
             <div className="page-header">
                 <h1>Создать новый товар</h1>
             </div>
 
+            {error && (
+                <div className="alert alert-error active">{error}</div>
+            )}
+
             <div className="form-container">
-                <form id="create-item-form">
+                <form id="create-item-form" onSubmit={handleSubmit}>
                     <div className="form-group">
                         <label className="form-label">
                             Название товара <span className="required">*</span>
@@ -84,7 +124,7 @@ const CreateItem = () => {
                     </div>
 
                     <div className="form-actions">
-                        <Link href="/" className="btn-cancel">
+                        <Link to="/" className="btn-cancel">
                             Отмена
                         </Link>
                         <button type="submit" className="btn-submit">

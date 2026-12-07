@@ -9,33 +9,56 @@ const apiInstance = axios.create({
     },
 })
 
+
+const registerUser = async (user) => {
+    const res = await apiInstance.post("/auth/register", user)
+    return res.data
+}
+const loginUser = async (user) => {
+    const res = await apiInstance.post("/auth/login", user)
+    return res.data
+}
 const getItems = async () => {
     const res = await apiInstance.get("/items")
-    return res
+    return res.data
 }
 const getStats = async () => {
     const res = await apiInstance.get("/stats")
-    return res
+    return res.data
 }
 const getItem = async () => {
     const res = await apiInstance.get(`/items/${id}`)
-    return res
+    return res.data
 }
 const getItemBids = async () => {
-    const res = await apiInstance.get(`/items/${id}/bids`)
-    return res
+    const res = await apiInstance.get(`/w/${id}/bids`)
+    return res.data
 }
 const getMyBids = async () => {
-    const res = await apiInstance.get("/bids/my")
-    return res
+    const res = await apiInstance.post(`/bids/my`)
+    return res.data
 }
+const sendItems = async (item) => {
+    const res = await apiInstance.post(`/items`, item)
+    return res.data
+}
+const deleteItems = async (id) => {
+    const res = await apiInstance.delete(`/items/${id}`)
+    return res.data
+}
+const createBid = async ({id, amount}) => {
+    const res = await apiInstance.post(`/items/${id}/bids`, amount)
+    return res.data
+}
+
+
 apiInstance.interceptors.request.use((config) => {
     const { session } = useUserStore.getState()
 
     if (session?.token) {
         config.headers.Authorization = `Bearer ${session.token}`
     }
-    
+
     return config
 })
 
@@ -45,4 +68,9 @@ export const api = {
     getItem,
     getItemBids,
     getMyBids,
+    sendItems,
+    deleteItems,
+    createBid,
+    loginUser,
+    registerUser,
 }

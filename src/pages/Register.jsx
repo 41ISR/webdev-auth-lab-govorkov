@@ -1,8 +1,43 @@
-import Button from '../components/Button'
-import Input from '../components/Input'
-import { Link } from 'react-router-dom'
+import { useState } from "react"
+import Button from "../components/Button"
+import Input from "../components/Input"
+import { Link, useNavigate } from "react-router-dom"
+import { api } from "../api/api"
+import { useUserStore } from "../store/useUserStore"
 
 const Register = () => {
+    const [error, setError] = useState("")
+    const setSession = useUserStore(state => state.setSession)
+    const navigate = useNavigate()
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        setError("")
+
+        if (e.target.password.value !== e.target.password2.value) {
+            setError("Пароли не совпадают")
+            return
+
+        }
+
+        const user = {
+            username: e.target.username.value,
+            password: e.target.password.value,
+        }
+        if (e.target.email.value !== "") user.email = e.target.email.value
+
+        try {
+            const res = await api.registerUser(user)
+            setSession(res)
+
+
+
+        } catch (error) {
+            console.error(error)
+            setError(error.response.data.error)
+        }
+        navigate("/")
+    }
+
     return (
         <div className="container">
             <div className="auth-container">
@@ -11,13 +46,9 @@ const Register = () => {
                     <h1 className="auth-title">Регистрация</h1>
                     <p className="auth-subtitle">Создайте новый аккаунт</p>
                 </div>
-
-                <div className="alert alert-error" id="error-alert">
-                    Такое имя пользователя уже занято
-                </div>
-                <div className="auth-error">Ошибка</div>
-                <form id="register-form">
-                    <div className="form-group">
+                {error && <div className="alert alert-error active">{error}</div>}
+                <form id="register-form" onSubmit={handleSubmit}>
+                    <div className="form-group" >
                         <label className="form-label">Имя пользователя</label>
                         <Input
                             type="text"
